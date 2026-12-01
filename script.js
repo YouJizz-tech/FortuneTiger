@@ -5,13 +5,13 @@
 (() => {
   // === KONFIGURASI SIMBOL & PAYTABLE (RASIO DIPERBESAR) ===
   const SYMBOLS = [
-    { id: 'wild',       name: 'WILD',         img: 'assets/wild.png',       mult: 250, weight: 10 },
-    { id: 'ingot',      name: 'Emas',         img: 'assets/ingot.png',      mult: 100, weight: 14 },
-    { id: 'ruyi',       name: 'Giok',         img: 'assets/ruyi.png',       mult: 25,  weight: 18 },
-    { id: 'pouch',      name: 'Kantong Emas', img: 'assets/pouch.png',      mult: 10,  weight: 22 },
-    { id: 'angpao',     name: 'Ampao',        img: 'assets/angpao.png',     mult: 8,   weight: 25 },
+    { id: 'wild',       name: 'WILD',         img: 'assets/wild.png',       mult: 250, weight: 1 },
+    { id: 'ingot',      name: 'Emas',         img: 'assets/ingot.png',      mult: 100, weight: 3 },
+    { id: 'ruyi',       name: 'Giok',         img: 'assets/ruyi.png',       mult: 25,  weight: 8 },
+    { id: 'pouch',      name: 'Kantong Emas', img: 'assets/pouch.png',      mult: 10,  weight: 17 },
+    { id: 'angpao',     name: 'Ampao',        img: 'assets/angpao.png',     mult: 8,   weight: 24 },
     { id: 'firecraker', name: 'Petasan',      img: 'assets/firecraker.png', mult: 5,   weight: 28 },
-    { id: 'orange',     name: 'Jeruk',        img: 'assets/orange.png',     mult: 3,   weight: 32 }
+    { id: 'orange',     name: 'Jeruk',        img: 'assets/orange.png',     mult: 3,   weight: 40 }
   ];
 
   // 5 Garis Pembayaran Tetap
@@ -106,16 +106,11 @@
 
   // === ATURAN JARAK & PELUANG FREE SPIN BERDASARKAN TARUHAN ===
   function getFreeSpinRules() {
-    const currentBet = BET_TIERS[betIndex];
-    if (currentBet <= 50000) {
-      return { chance: 0.02, minGap: 35 };
-    } else if (currentBet <= 1000000) {
-      return { chance: 0.005, minGap: 80 };
-    } else {
-      return { chance: 0.001, minGap: 180 };
-    }
+      // === ATURAN JARAK & PELUANG FREE SPIN SERAGAM (SEMUA BET SAMA BERAT) ===
+  function getFreeSpinRules() {
+    return { chance: 0.005, minGap: 150 }; // Minimal 150x spin, peluang 0.5% di semua Bet
   }
-
+     
   // === ELEMEN DOM ===
   const elLoading = document.getElementById('loading-screen');
   const elLoadingFill = document.getElementById('loading-fill');
@@ -606,10 +601,11 @@
 
     await wait(750);
 
-    const isHighBet = BET_TIERS[betIndex] >= 5000000;
-    const targetDropRate = isHighBet ? 0.18 : 0.28;
-    const wildDropRate = isHighBet ? 0.21 : 0.34;
+    // Peluang drop seragam di semua Bet (sama beratnya)
+    const targetDropRate = 0.17;
+    const wildDropRate = 0.21;
     let keepRespinning = true;
+     
 
     while (keepRespinning) {
       freeSpinState.round += 1;
@@ -622,7 +618,7 @@
         [targetId, targetId, targetId]
       ];
 
-      let guaranteedSpots = freeSpinState.round === 1 ? (isHighBet ? 1 : 2) : 0;
+      let guaranteedSpots = freeSpinState.round === 1 ? (isHighBet ? 1 : 1) : 0;
 
       for (let col = 0; col < 3; col++) {
         for (let row = 0; row < 3; row++) {
@@ -631,7 +627,7 @@
             continue;
           }
 
-          if (guaranteedSpots > 0 && Math.random() < 0.55) {
+          if (guaranteedSpots > 0 && Math.random() < 0.45) {
             candidateGrid[col][row] = targetId;
             guaranteedSpots--;
           } else {
