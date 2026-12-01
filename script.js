@@ -1,17 +1,17 @@
 /* ==========================================================================
-   FORTUNE TIGER (PG SOFT STYLE) - ENGINE, AUDIO & FREE SPIN 9-CELL SEQUENTIAL
+   FORTUNE TIGER (PG SOFT STYLE) - HIGH VOLATILITY & UNIFORM DIFFICULTY
    ========================================================================== */
 
 (() => {
-  // === KONFIGURASI SIMBOL & PAYTABLE (RASIO DIPERBESAR) ===
+  // === KONFIGURASI SIMBOL & PAYTABLE (HIGH VOLATILITY) ===
   const SYMBOLS = [
-    { id: 'wild',       name: 'WILD',         img: 'assets/wild.png',       mult: 250, weight: 1 },
-    { id: 'ingot',      name: 'Emas',         img: 'assets/ingot.png',      mult: 100, weight: 3 },
-    { id: 'ruyi',       name: 'Giok',         img: 'assets/ruyi.png',       mult: 25,  weight: 8 },
-    { id: 'pouch',      name: 'Kantong Emas', img: 'assets/pouch.png',      mult: 10,  weight: 17 },
-    { id: 'angpao',     name: 'Ampao',        img: 'assets/angpao.png',     mult: 8,   weight: 24 },
-    { id: 'firecraker', name: 'Petasan',      img: 'assets/firecraker.png', mult: 5,   weight: 28 },
-    { id: 'orange',     name: 'Jeruk',        img: 'assets/orange.png',     mult: 3,   weight: 40 }
+    { id: 'wild',       name: 'WILD',         img: 'assets/wild.png',       mult: 250, weight: 4  },
+    { id: 'ingot',      name: 'Emas',         img: 'assets/ingot.png',      mult: 100, weight: 6  },
+    { id: 'ruyi',       name: 'Giok',         img: 'assets/ruyi.png',       mult: 25,  weight: 10 },
+    { id: 'pouch',      name: 'Kantong Emas', img: 'assets/pouch.png',      mult: 10,  weight: 18 },
+    { id: 'angpao',     name: 'Ampao',        img: 'assets/angpao.png',     mult: 8,   weight: 26 },
+    { id: 'firecraker', name: 'Petasan',      img: 'assets/firecraker.png', mult: 5,   weight: 34 },
+    { id: 'orange',     name: 'Jeruk',        img: 'assets/orange.png',     mult: 3,   weight: 42 }
   ];
 
   // 5 Garis Pembayaran Tetap
@@ -24,11 +24,11 @@
   ];
 
   const BET_TIERS = [
-    50000, 100000, 500000, 1000000, 5000000, 10000000, 15000000, 20000000, 50000000, 100000000,500000000
+    50000, 100000, 500000, 1000000, 5000000, 15000000, 20000000, 50000000, 100000000, 500000000
   ];
 
   // === STATE PERMAINAN ===
-  let balance = 100000000;
+  let balance = 50000000;
   let betIndex = 0;
   let spinsSinceFreeSpin = 0;
   let isSpinning = false;
@@ -104,13 +104,11 @@
   `;
   document.head.appendChild(dynamicGameStyle);
 
-  // === ATURAN JARAK & PELUANG FREE SPIN BERDASARKAN TARUHAN ===
+  // === ATURAN JARAK & PELUANG FREE SPIN SERAGAM (SEMUA BET SAMA BERAT) ===
   function getFreeSpinRules() {
-      // === ATURAN JARAK & PELUANG FREE SPIN SERAGAM (SEMUA BET SAMA BERAT) ===
-  function getFreeSpinRules() {
-    return { chance: 0.005, minGap: 150 }; // Minimal 150x spin, peluang 0.5% di semua Bet
+    return { chance: 0.005, minGap: 120 };
   }
-     
+
   // === ELEMEN DOM ===
   const elLoading = document.getElementById('loading-screen');
   const elLoadingFill = document.getElementById('loading-fill');
@@ -153,7 +151,7 @@
 
   const bgmAudio = new Audio('assets/FortuneTiger.mp3');
   bgmAudio.loop = true;
-  bgmAudio.volume = 1.0; // Volume maksimal standar browser (100%)
+  bgmAudio.volume = 1.0;
   let bgmStarted = false;
 
   function startBGM() {
@@ -257,12 +255,13 @@
       [getWeightedSymbol(), getWeightedSymbol(), getWeightedSymbol()]
     ];
 
-    if (Math.random() < 0.32) {
+    // Hit Rate bantuan putaran normal diturunkan ke 10% agar berat (High Volatility)
+    if (Math.random() < 0.10) {
       const pickedLine = PAYLINES[Math.floor(Math.random() * PAYLINES.length)];
       const winSym = getWeightedSymbol();
 
       pickedLine.rows.forEach((rowIdx, colIdx) => {
-        newGrid[colIdx][rowIdx] = Math.random() < 0.20 ? 'wild' : winSym;
+        newGrid[colIdx][rowIdx] = Math.random() < 0.12 ? 'wild' : winSym;
       });
     }
 
@@ -569,7 +568,7 @@
     await Promise.all(stopPromises);
   }
 
-  // === MODEL FREE SPIN ===
+  // === MODEL FREE SPIN (SERAGAM DI SEMUA BET) ===
   async function startFreeSpinFeature(forcedTargetId = null) {
     isSpinning = true;
     btnSpin.disabled = true;
@@ -605,7 +604,6 @@
     const targetDropRate = 0.17;
     const wildDropRate = 0.21;
     let keepRespinning = true;
-     
 
     while (keepRespinning) {
       freeSpinState.round += 1;
@@ -618,7 +616,7 @@
         [targetId, targetId, targetId]
       ];
 
-      let guaranteedSpots = freeSpinState.round === 1 ? (isHighBet ? 1 : 1) : 0;
+      let guaranteedSpots = freeSpinState.round === 1 ? 1 : 0;
 
       for (let col = 0; col < 3; col++) {
         for (let row = 0; row < 3; row++) {
@@ -627,7 +625,7 @@
             continue;
           }
 
-          if (guaranteedSpots > 0 && Math.random() < 0.45) {
+          if (guaranteedSpots > 0 && Math.random() < 0.55) {
             candidateGrid[col][row] = targetId;
             guaranteedSpots--;
           } else {
