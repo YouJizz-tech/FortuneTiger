@@ -1,0 +1,1136 @@
+/* ==========================================================================
+   FORTUNE TIGER (PG SOFT STYLE) - HIGH-FIDELITY LAYERED CSS
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #120401;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #bfe6fa;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   1. LAYAR LOADING AWAL (Logo_loading.png)
+   ========================================================================== */
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 99;
+  background: #5a0000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 48px;
+  transition: opacity 0.4s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loading-bar-wrap {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: 13px;
+  background: rgba(15, 4, 0, 0.75);
+  border: 2px solid #ffd54f;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.loading-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8f00, #ffd54f, #fff59d);
+  transition: width 1s ease;
+}
+
+.loading-text {
+  position: relative;
+  z-index: 2;
+  color: #fff8e1;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 3px #000;
+}
+
+/* ==========================================================================
+   2. LATAR LANGIT, CAHAYA PAGI & RANTING SAKURA
+   ========================================================================== */
+.sky-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #9fd6f5 0%,
+    #ccebfa 24%,
+    #e5f5fd 42%,
+    #f5dec4 82%,
+    #e6c39c 100%
+  );
+  z-index: 0;
+}
+
+.ambient-sunbeam {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130%;
+  height: 55%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255, 252, 232, 0.65) 0%,
+    rgba(255, 245, 200, 0.2) 45%,
+    transparent 75%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bg-image {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  width: 100%;
+  height: 46%;
+  object-fit: cover;
+  opacity: 0.22;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sakura-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 135px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(120, 40, 70, 0.18));
+}
+
+/* ==========================================================================
+   3. TOP HUD (LOGO BESAR, KOTAK SALDO UKIR AWAN 3D, MENU EMAS)
+   ========================================================================== */
+.top-hud {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 0;
+  gap: 4px;
+}
+
+.logo-box {
+  width: 135px;
+  margin-bottom: -45px;
+  flex-shrink: 0;
+}
+
+.logo-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.balance-ornate-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 205px;
+  min-width: 0;
+}
+
+.cloud-svg {
+  width: 26px;
+  height: 33px;
+  flex-shrink: 0;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+.left-cloud { margin-right: -8px; }
+.right-cloud { margin-left: -8px; }
+
+.balance-pill {
+  flex: 1;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #331408 0%, #170601 55%, #260d04 100%);
+  border-top: 2px solid #ffd54f;
+  border-bottom: 2px solid #d49622;
+  padding: 0 8px;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.55),
+    inset 0 2px 4px rgba(0, 0, 0, 0.85);
+  min-width: 0;
+}
+
+.coin-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffde7 0%, #ffd54f 45%, #ff8f00 85%, #b26a00 100%);
+  border: 1.2px solid #fff59d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coin-hole {
+  width: 4.5px;
+  height: 4.5px;
+  background: #8d5b08;
+  border: 0.5px solid #ffd54f;
+}
+
+#balance-display {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  padding: 0 3px;
+  text-shadow: 0 1px 2px #000;
+}
+
+.btn-plus {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: #69f0ae;
+  font-weight: 900;
+  font-size: 21px;
+  line-height: 1;
+  text-shadow:
+    0 1.5px 0 #1b5e20,
+    0 -1px 0 #1b5e20,
+    1px 0 0 #1b5e20,
+    -1px 0 0 #1b5e20,
+    0 2px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-plus:active {
+  transform: scale(0.88);
+}
+
+.btn-menu {
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  border: 2px solid #fff59d;
+  background: linear-gradient(180deg, #ffe082 0%, #ffb300 50%, #d47a00 100%);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-menu span {
+  display: block;
+  width: 15px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #5c2200;
+  box-shadow: 0 1px 0 rgba(255, 245, 157, 0.65);
+}
+
+.btn-menu:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   4. PANGGUNG ATAP PAGODA HIJAU 3D & MASKOT MACAN
+   ========================================================================== */
+.mascot-stage {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-height: 150px;
+  max-height: 225px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: -6px;
+}
+
+.pagoda-roof-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.target-badge {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #c62828, #5c0000);
+  border: 2px solid #ffd54f;
+  border-radius: 10px;
+  padding: 3px 7px;
+  box-shadow: 0 0 14px rgba(255, 213, 79, 0.95);
+  animation: pulseTarget 1s infinite alternate;
+}
+
+.target-badge.hidden {
+  display: none;
+}
+
+.target-label {
+  font-size: 7.5px;
+  font-weight: 900;
+  color: #ffd54f;
+}
+
+.target-badge img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+@keyframes pulseTarget {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.character-wrapper {
+  position: relative;
+  z-index: 3;
+  height: 146%;
+  bottom: -53%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: floatTiger 2.8s ease-in-out infinite;
+}
+
+@keyframes floatTiger {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.character-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.x10-card {
+  position: absolute;
+  top: 20%;
+  left: 14%;
+  background: linear-gradient(145deg, #f44336 0%, #b71c1c 60%, #7f0000 100%);
+  border: 2px solid #ffe082;
+  border-radius: 20px;
+  padding: 10px 15px;
+  color: #fff59d;
+  font-weight: 900;
+  font-size: 13px;
+  text-shadow: 0 1.5px 1px #5c0000;
+  transform: rotate(-16deg);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.x10-card.active-x10 {
+  transform: rotate(0deg) scale(1.55);
+  background: linear-gradient(135deg, #fff59d, #ff8f00);
+  color: #6d0000;
+  box-shadow: 0 0 26px #ffd54f;
+  z-index: 12;
+}
+
+/* ==========================================================================
+   5. PAPAN GULUNGAN 3x3 (SIMBOL LEBIH RAPAT TANPA MENGGANDENG)
+   ========================================================================== */
+.reel-cabinet {
+  position: relative;
+  z-index: 6;
+  margin: 0 6px;
+  border-radius: 8px;
+  background: #5c2c0e;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.cabinet-top-ornate {
+  position: relative;
+  height: 22px;
+  margin-top: -9px;
+  z-index: 8;
+}
+
+.cabinet-top-ornate svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+}
+
+.cabinet-bottom-trim {
+  height: 8px;
+  background: linear-gradient(90deg, #8d5b08, #ffe082, #d49622, #ffe082, #8d5b08);
+  border-top: 1px solid #fff8c4;
+  border-bottom: 1.5px solid #5c3a04;
+  border-radius: 0 0 8px 8px;
+}
+
+.cabinet-body {
+  display: flex;
+  align-items: stretch;
+  background: #dfc6a6;
+}
+
+.side-pillar {
+  position: relative;
+  width: 24px;
+  background-color: #a81414;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L22 12 L12 22 L2 12 Z' fill='none' stroke='%23ffd54f' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='%23ffd54f' stroke-opacity='0.18' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, #6e0808 0%, #d32f2f 45%, #8e0000 100%);
+  border-left: 1.5px solid #ffd54f;
+  border-right: 1.5px solid #ffd54f;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.side-pillar span {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  font-weight: 900;
+  color: rgba(255, 224, 130, 0.85);
+  text-shadow:
+    0 1px 1px #3e0000,
+    0 -0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.side-pillar span:nth-child(1) { top: 14%; }
+.side-pillar span:nth-child(2) { top: 27%; }
+.side-pillar span:nth-child(3) { top: 50%; }
+.side-pillar span:nth-child(4) { top: 73%; }
+.side-pillar span:nth-child(5) { top: 86%; }
+
+.reels-grid {
+  position: relative;
+  flex: 1;
+  height: 150dvh;
+  max-height: 300px;
+  min-height: 230px;
+  padding: 3px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(
+    180deg,
+    #b8966e 0%,
+    #e5d0b3 13%,
+    #ebd9bf 50%,
+    #e5d0b3 87%,
+    #b8966e 100%
+  );
+  box-shadow:
+    inset 0 8px 12px rgba(60, 30, 5, 0.35),
+    inset 0 -6px 10px rgba(60, 30, 5, 0.28);
+  overflow: hidden;
+}
+
+.reel-col {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  border-right: 2px solid rgba(168, 120, 36, 0.6);
+}
+
+.reel-col:last-of-type {
+  border-right: none;
+}
+
+.symbol-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+
+.symbol-cell img {
+  width: 125%;
+  height: 160%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.38));
+}
+.reel-col {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(139, 90, 27, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.symbol-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.symbol-cell img {
+  width: 135%;
+  height: 160%;
+  object-fit: contain;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* Strip Gulungan Vertikal Berjalan Turun (Atas -> Bawah) */
+.reel-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.strip-cell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.strip-cell img {
+  width: 104%;
+  height: 104%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.strip-cell.blur-motion img {
+  transform: scaleY(1.12);
+  filter: blur(0.6px) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.symbol-cell.locked {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.45) 0%, transparent 72%);
+  border-radius: 8px;
+}
+
+.symbol-cell.locked {
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.6), transparent 74%);
+  box-shadow: inset 0 0 12px #ffb300;
+}
+
+.symbol-cell.win-hit img {
+  animation: winPop 0.55s ease infinite alternate;
+}
+
+@keyframes winPop {
+  from { transform: scale(1); filter: drop-shadow(0 0 4px #ffd54f); }
+  to { transform: scale(1.07); filter: drop-shadow(0 0 12px #ff6f00); }
+}
+
+.payline-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ==========================================================================
+   6. BANNER PLAKAT GULUNGAN PERKAMEN MERAH-EMAS
+   ========================================================================== */
+.status-section {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  padding: 4px 12px 2px;
+}
+
+.scroll-banner {
+  position: relative;
+  width: 92%;
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 55%, #5c0000 100%);
+  border-top: 2.5px solid #ffd54f;
+  border-bottom: 2.5px solid #d49622;
+  padding: 5px 18px;
+  text-align: center;
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 213, 79, 0.45);
+}
+
+.scroll-end {
+  position: absolute;
+  top: -5px;
+  height: calc(100% + 10px);
+  width: 22px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+.scroll-end.left { left: -14px; }
+.scroll-end.right { right: -14px; }
+
+#status-banner {
+  color: #a5f5bd;
+  font-weight: 900;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.2px;
+  text-shadow:
+    0 1.5px 1px #2b0000,
+    0 0 6px rgba(105, 240, 174, 0.35);
+}
+
+/* ==========================================================================
+   7. KONSOL KONTROL BAWAH (KUBAH UNGU + SAYAP MERAH-EMAS + TOMBOL HARIMAU)
+   ========================================================================== */
+.bottom-console {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.win-arch-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -20px;
+  z-index: 1;
+}
+
+.win-meter {
+  position: relative;
+  width: 75%;
+  background: radial-gradient(circle at 50% 20%, #e040fb 0%, #9c27b0 48%, #4a0072 100%);
+  border: 2.5px solid #ffd54f;
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+  text-align: center;
+  padding: 4px 10px 20px;
+  box-shadow:
+    0 -3px 10px rgba(0, 0, 0, 0.4),
+    inset 0 3px 6px rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+
+.win-gloss {
+  position: absolute;
+  top: 2px;
+  left: 18%;
+  right: 18%;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  pointer-events: none;
+}
+
+#win-display {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.1;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
+}
+
+.console-crimson-base {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #e53935 0%, #9c0000 55%, #4a0000 100%);
+  border-top: 2.5px solid #ffd54f;
+  border-radius: 30px 30px 0 0;
+  padding: 4px 6px 6px;
+  gap: 4px;
+  box-shadow:
+    0 -4px 12px rgba(0, 0, 0, 0.55),
+    inset 0 2px 4px rgba(255, 213, 79, 0.55);
+}
+
+.btn-tiger-ear {
+  position: relative;
+  border-radius: 50%;
+  border: 3px solid #ffd54f;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.7),
+    0 0 0 1.5px #8d5b08,
+    inset 0 -5px 8px rgba(0, 60, 0, 0.55);
+  flex-shrink: 0;
+  margin-top: -20px;
+}
+
+.btn-tiger-ear:active {
+  transform: scale(0.93);
+}
+
+.btn-glass-shine {
+  position: absolute;
+  top: 3px;
+  left: 16%;
+  right: 16%;
+  height: 36%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.12) 100%);
+  pointer-events: none;
+}
+
+.btn-tiger-ear .ear {
+  position: absolute;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 60%, #ff8a65 25%, #ffd54f 65%, #b27a18 100%);
+  border: 2px solid #7c520b;
+  border-radius: 50% 50% 25% 25%;
+  z-index: -1;
+}
+
+.btn-tiger-ear .left-ear { left: 4px; transform: rotate(-26deg); }
+.btn-tiger-ear .right-ear { right: 4px; transform: rotate(26deg); }
+
+.btn-auto {
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(circle at 50% 35%, #ccff90 0%, #64dd17 48%, #2e7d32 88%, #1b5e20 100%);
+}
+
+.btn-auto.active {
+  background: radial-gradient(circle at 50% 35%, #ff8a80 0%, #e53935 55%, #8e0000 100%);
+  border-color: #fff;
+}
+
+.auto-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff59d;
+  text-shadow:
+    0 2px 0 #1b5e20,
+    0 -1px 0 #1b5e20,
+    1.5px 0 0 #1b5e20,
+    -1.5px 0 0 #1b5e20,
+    0 3px 5px rgba(0, 0, 0, 0.55);
+}
+
+.btn-spin {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 50% 32%, #ccff90 0%, #00e676 45%, #2e7d32 88%, #1b5e20 100%);
+}
+
+.btn-spin:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.spin-text {
+  position: relative;
+  z-index: 2;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #ffffff 20%, #fff59d 60%, #ffb300 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #1b5e20) drop-shadow(0 0 2px #1b5e20);
+}
+
+.bet-cluster {
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #331307 0%, #140501 100%);
+  border: 1.5px solid #ffd54f;
+  border-radius: 10px;
+  padding: 2px 4px;
+  gap: 2px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.btn-step {
+  width: 24px;
+  height: 29px;
+  border-radius: 6px;
+  border: 1.5px solid #e8f5e9;
+  background: linear-gradient(180deg, #ffffff 0%, #c8e6c9 100%);
+  color: #1b5e20;
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-step:active {
+  transform: scale(0.9);
+}
+
+.bet-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bet-label {
+  font-size: 7px;
+  font-weight: 800;
+  color: #ffd54f;
+  white-space: nowrap;
+}
+
+#bet-display {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.btn-speed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 29px;
+  border-radius: 6px;
+  border: 1.5px solid #90a4ae;
+  background: linear-gradient(180deg, #37474f, #1c262b);
+  color: #cfd8dc;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-speed.turbo-on {
+  border-color: #ffd54f;
+  background: linear-gradient(180deg, #ffa000, #e65100);
+  color: #ffffff;
+  box-shadow: 0 0 8px #ffb300;
+}
+
+/* ==========================================================================
+   8. POP-UP & TOAST NOTIFIKASI
+   ========================================================================== */
+#toast-container {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast-msg {
+  background: rgba(27, 94, 32, 0.95);
+  border: 1.5px solid #ffd54f;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-top: 4px;
+  white-space: nowrap;
+  animation: floatUp 1.3s ease forwards;
+}
+
+.toast-msg.error {
+  background: rgba(183, 28, 28, 0.95);
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.imperial-card {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(180deg, #8e0000, #3e0000);
+  border: 3px solid #ffd54f;
+  border-radius: 18px;
+  padding: 16px 14px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffd54f;
+  margin-bottom: 10px;
+}
+
+.paytable-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pt-item {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 213, 79, 0.45);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pt-item img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.pt-item span {
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffe082;
+  margin-top: 2px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn-modal {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #ffd54f;
+  font-weight: 900;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-no {
+  background: linear-gradient(180deg, #e53935, #8e0000);
+}
+
+.btn-yes {
+  background: linear-gradient(180deg, #43a047, #1b5e20);
+}
+
+.win-celebration {
+  text-align: center;
+  animation: scaleIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.win-tier-text {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, #fff59d, #ffb300, #e65100);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 0 #5d0000);
+  margin-bottom: 8px;
+}
+
+.win-tier-amount {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 3px 0 #8e0000, 0 0 18px #ffd54f;
+  margin-bottom: 20px;
+}
+
+.stats-box {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.stats-box div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 213, 79, 0.2);
+}
+
+.stats-box div:last-child {
+  border-bottom: none;
+}
+/* === EFEK KAMERA VIEW MENJAUH & MENDEKAT SAAT TEASE FREE SPIN === */
+body {
+  background-color: #1a0302;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+body.camera-zoom-out {
+  transform: scale(0.86);
+}
+
+/* === POSISI TARGET DI TENGAH KARAKTER MACAN === */
+#target-indicator {
+  position: fixed;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 40;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b0 0%, #ffb300 65%, #b71c1c 100%);
+  border: 3px solid #ffe082;
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.95), 0 4px 12px rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: targetPopCenter 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#target-indicator.hidden {
+  display: none !important;
+}
+
+#target-indicator img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+@keyframes targetPopCenter {
+  0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
